@@ -1,0 +1,46 @@
+# Python
+venv/
+venv-*/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.pkl
+*.npy
+*.csv
+plots/
+pca_plots/
+mean_images/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment
+.env
+.env.local
+
+# Database (too large for Git)
+database/
+SOOP_combined/
+
+# Logs
+*.log

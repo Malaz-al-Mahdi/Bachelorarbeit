@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NIfTI Viewer – NiiVue</title>
+
+  <!-- Richtiger CDN-Pfad -->
+  <script type="module">
+    /* 1. NiiVue als ES-Modul laden */
+    import * as niivue from "https://cdn.jsdelivr.net/npm/niivue/dist/niivue.es.js";
+    // -- alternativ:  import * as niivue from "https://unpkg.com/niivue/dist/niivue.es.js";
+
+    /* 2. Datei-URL aus ?file=... holen */
+    const url = new URLSearchParams(location.search).get("file");
+    if (!url) {
+      document.body.innerHTML =
+        "<p style='color:red;padding:1rem'>Kein <code>?file=...</code>-Parameter angegeben.</p>";
+      throw new Error("no file param");
+    }
+
+    /* 3. Canvas anlegen */
+    const canvas = document.createElement("canvas");
+    canvas.style.width = "100vw";
+    canvas.style.height = "100vh";
+    document.body.style.margin = "0";
+    document.body.style.background = "#000";
+    document.body.appendChild(canvas);
+
+    /* 4. NiiVue initialisieren */
+    const nv = new niivue.Niivue({
+      show3Dcrosshair: true,
+      showSliceLabels: true,
+    });
+
+    nv.attachToCanvas(canvas);
+    nv.loadVolumes([
+      {
+        url,
+        colormap: "gray",
+        volumeLoaded: () =>
+          nv.setSliceType(niivue.SliceType.multiplanar), // 3-fach Ansicht
+      },
+    ]);
+  </script>
+</head>
+<body></body>
+</html>

@@ -1,0 +1,76 @@
+=== LÖSUNG FÜR GITLAB UPLOAD ===
+
+PROBLEM: 9.21 GiB Repository-Größe durch SOOP_combined/ in Git-Historie
+
+--- OPTION 1: NEUES REPOSITORY OHNE HISTORIE (EMPFOHLEN) ---
+
+Schritt 1: Änderungen committen (falls noch nicht gemacht)
+git add -A
+git commit -m "Clean project state"
+
+Schritt 2: Neues Repository ohne Historie erstellen
+git checkout --orphan fresh-main
+git add -A
+git commit -m "Initial commit - cleaned repository"
+
+Schritt 3: Alten Branch löschen und neuen umbenennen
+git branch -D main
+git branch -m main
+
+Schritt 4: GitLab Remote hinzufügen (falls noch nicht gemacht)
+# Ersetze YOUR_USERNAME und PROJECT_NAME
+git remote add gitlab https://gitlab.com/YOUR_USERNAME/PROJECT_NAME.git
+# Oder entferne alten remote und füge GitLab hinzu:
+# git remote remove origin
+# git remote add origin https://gitlab.com/YOUR_USERNAME/PROJECT_NAME.git
+
+Schritt 5: Zu GitLab pushen
+git push -u gitlab main --force
+# Oder wenn origin auf GitLab zeigt:
+# git push -u origin main --force
+
+--- OPTION 2: HISTORIE BEREINIGEN (komplizierter) ---
+
+Schritt 1: SOOP_combined/ aus Historie entfernen
+git filter-branch --force --index-filter "git rm -rf --cached --ignore-unmatch SOOP_combined/" --prune-empty --tag-name-filter cat -- --all
+
+Schritt 2: venv-openneuro/ aus Historie entfernen
+git filter-branch --force --index-filter "git rm -rf --cached --ignore-unmatch venv-openneuro/" --prune-empty --tag-name-filter cat -- --all
+
+Schritt 3: .pkl Dateien aus Historie entfernen
+git filter-branch --force --index-filter "git rm -rf --cached --ignore-unmatch '*.pkl'" --prune-empty --tag-name-filter cat -- --all
+
+Schritt 4: Bereinigen
+git reflog expire --expire=now --all
+git gc --prune=now --aggressive
+
+Schritt 5: Repository-Größe prüfen
+git count-objects -vH
+
+Schritt 6: Zu GitLab pushen
+git push gitlab main --force
+
+--- WICHTIG: .gitignore PRÜFEN ---
+
+Stelle sicher, dass .gitignore diese Dateien/Ordner ignoriert:
+- database/
+- venv-*/
+- *.pkl
+- *.npy
+- SOOP_combined/ (FALLS NOCH NICHT DRIN, HINZUFÜGEN!)
+
+--- GITLAB-SPEZIFISCHE LIMITS ---
+
+GitLab hat ähnliche Limits wie GitHub:
+- Empfohlene Repository-Größe: < 10 GB
+- Einzelne Datei: Max 10 GB (aber sollte < 100 MB sein)
+- Push-Größe: Max 5 GB pro Push (aber 9 GB ist zu groß)
+
+--- PRÜFEN OB PUSH ERFOLGREICH WAR ---
+
+git log gitlab/main..HEAD --oneline
+# Sollte leer sein, wenn alles gepusht wurde
+
+git count-objects -vH
+# size-pack sollte < 1 GB sein nach Bereinigung
+

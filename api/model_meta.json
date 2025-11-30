@@ -1,0 +1,52 @@
+{
+  "timestamp": "2025-09-14T18:07:38",
+  "soop_path": "/media/malaz/Extreme SSD/Bachelorarbeit 1/SOOP_combined",
+  "phe_path": "/media/malaz/Extreme SSD/Bachelorarbeit 1/PHE-SICH-CT-IDS/SubdatasetA_NIFIT/NIFIT/set",
+  "participants": "/media/malaz/Extreme SSD/Bachelorarbeit 1/SOOP_combined/participants.tsv",
+  "max_len": 100000,
+  "n_pca": 20,
+  "trees": 400,
+  "test_size": 0.2,
+  "seed": 42,
+  "classes": [
+    "HEM",
+    "ISC"
+  ],
+  "class_counts_total": {
+    "ISC": 127,
+    "HEM": 120
+  },
+  "class_counts_train": {
+    "ISC": 101,
+    "HEM": 96
+  },
+  "class_counts_test": {
+    "ISC": 26,
+    "HEM": 24
+  },
+  "pca_explained_variance_ratio": [
+    0.10583750158548355,
+    0.031100045889616013,
+    0.025949109345674515,
+    0.022611629217863083,
+    0.019505348056554794,
+    0.016372445970773697,
+    0.014593269675970078,
+    0.014331057667732239,
+    0.013529747724533081,
+    0.013324996456503868,
+    0.01206436101347208,
+    0.011661374941468239,
+    0.011300653219223022,
+    0.01093987561762333,
+    0.010461049154400826,
+    0.010142401792109013,
+    0.009834898635745049,
+    0.009390881285071373,
+    0.009087054058909416,
+    0.008940082974731922
+  ],
+  "sklearn_version": "1.7.2",
+  "joblib_version": "1.5.2",
+  "python": "3.12.3"
+}
